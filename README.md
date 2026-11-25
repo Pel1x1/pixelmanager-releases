@@ -41,9 +41,9 @@ PixelManager работает **рядом** с официальным WB PVZ и
 | **Windows 10/11** | [`PixelManager_x64-setup.exe`](https://github.com/Pel1x1/pixelmanager-releases/releases/latest) | обычная установка, ярлык на рабочем столе, **авто-обновления** |
 | **Windows** (без прав админа) | [`PixelManager-portable-x64.exe`](https://github.com/Pel1x1/pixelmanager-releases/releases/latest) | просто запустить файл, ничего не ставится |
 | **Linux** (Debian/Ubuntu) | [`PixelManager_amd64.deb`](https://github.com/Pel1x1/pixelmanager-releases/releases/latest) | обычная установка пакетом |
-| **Linux** (любой дистрибутив) | [`PixelManager_amd64.AppImage`](https://github.com/Pel1x1/pixelmanager-releases/releases/latest) | один файл, **авто-обновления** |
+| **Linux x64** (при наличии FUSE 2) | [`PixelManager_amd64.AppImage`](https://github.com/Pel1x1/pixelmanager-releases/releases/latest) | один файл, **авто-обновления** |
 
-> Не знаете, что выбрать? Windows → **setup.exe**, Linux → **AppImage**.
+> Windows → **setup.exe**. Для Debian и Ubuntu при наличии прав рекомендуем **.deb**.
 
 ---
 
@@ -79,36 +79,30 @@ PixelManager работает **рядом** с официальным WB PVZ и
 ### Вариант 1 — пакет `.deb` (Debian, Ubuntu, Astra)
 
 ```bash
-sudo apt install ./PixelManager_*_amd64.deb
+sudo apt install ./PixelManager_amd64.deb
 ```
 
 `apt` сам подтянет зависимости (`libwebkit2gtk-4.1-0`, `libgtk-3-0`).
 Запуск — через меню приложений, значок **PixelManager**.
 
-### Вариант 2 — `.AppImage` (работает везде, умеет обновляться сам)
+### Вариант 2 — `.AppImage` для Linux x64
+
+Откройте терминал в папке со скачанным файлом:
 
 ```bash
-# один раз: библиотека, без которой AppImage не стартует на Debian 12
-sudo apt install libfuse2
-
-chmod +x PixelManager_*_amd64.AppImage
-./PixelManager_*_amd64.AppImage
+chmod +x ./PixelManager_amd64.AppImage
+./PixelManager_amd64.AppImage
 ```
 
-<details>
-<summary>Ошибка «dlopen(): error loading libfuse.so.2»</summary>
+Если скачали файл с номером версии в имени, укажите его фактическое имя в обеих командах. Для запуска двойным кликом можно выдать право на выполнение в свойствах файла.
 
-Не установлена библиотека FUSE 2. Выполните `sudo apt install libfuse2`
-(на Debian 12 / Ubuntu 22.04+ она не стоит по умолчанию) и запустите файл снова.
-</details>
+Если терминал сообщает, что не найден `libfuse.so.2`, установите `libfuse2` на Debian 12 или Ubuntu 22.04. На Ubuntu 24.04 пакет называется `libfuse2t64`. При отсутствии прав на установку попробуйте запуск с распаковкой:
 
-<details>
-<summary>Файл не запускается двойным кликом</summary>
+```bash
+APPIMAGE_EXTRACT_AND_RUN=1 ./PixelManager_amd64.AppImage
+```
 
-Нажмите правой кнопкой → **Свойства** → вкладка **Права** → поставьте галочку
-**«Разрешить выполнение файла как программы»**. Либо в терминале:
-`chmod +x PixelManager_*.AppImage`.
-</details>
+Если окно всё равно не появляется, пришлите текст ошибки из терминала и название дистрибутива. Для macOS и Windows нужен пакет для соответствующей ОС.
 
 ---
 
